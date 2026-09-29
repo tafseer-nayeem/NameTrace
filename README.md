@@ -5,6 +5,8 @@ task-conditioned representation analyses. This repository includes reusable
 analysis code, a runnable 200-pair sample, compact summary files, and selected
 paper figures. The full data bundle is hosted as a Hugging Face dataset.
 
+**Paper:** [Who Gets a Token, and What Does It Carry? Unequal Name Support and Concept Access in Large Language Models](https://arxiv.org/abs/2609.34065)
+
 **Project website:** [NameTrace](https://tafseer-nayeem.github.io/NameTrace/)
 
 **Dataset:** <a href="https://huggingface.co/datasets/tafseer-nayeem/NameTrace"><img src="assets/huggingface-logo.svg" alt="" width="12" height="12"> NameTrace on Hugging Face</a>

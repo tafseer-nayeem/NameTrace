@@ -1,9 +1,12 @@
 # NameTrace
 
-NameTrace studies how unequal name-surface support for first names appears in
-task-conditioned representation analyses. This repository includes reusable
-analysis code, a runnable 200-pair sample, compact summary files, and selected
-paper figures. The full data bundle is hosted as a Hugging Face dataset.
+## How does the way a model represents a name shape its judgments?
+
+A name can signal identity to a reader and change the sequence of tokens a model receives. NameTrace investigates how differences in the way models process names affect access to concepts such as promise, competence, concern and trustworthiness in fellowship, hiring, clinical assessment and lending prompts.
+
+We audit 497,583 first names across 12 tokenizers, then study 200 carefully selected pairs (400 names). We test whether the patterns carry over to unseen names and whether editing internal representations changes later choices.
+
+This repository includes the analysis code, a runnable 200-pair sample, summary files and selected figures. The full data bundle is on Hugging Face.
 
 **Paper:** [Who Gets a Token, and What Does It Carry? Unequal Name Support and Concept Access in Large Language Models](https://arxiv.org/abs/2609.34065)
 

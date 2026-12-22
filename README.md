@@ -2,7 +2,7 @@
 
 ## How does the way a model represents a name shape its judgments?
 
-Changing only a name is a common way to test for unequal treatment. Yet two socially comparable names can give the model different inputs: one learned token for *Emily* and several pieces for *Emilee*. This distinction also matters when an assistant encounters a name in a résumé, profile or stored conversation.
+A fairness evaluation often holds a prompt constant and changes only the name. This assumes that socially comparable names are also comparable inputs to the model. Yet a tokenizer might represent *Emily* as one token and *Emilee* as several. **Lexical comparability** matters when interpreting differences in how assistants respond to names in applications, profiles and everyday conversations.
 
 NameTrace uses the model’s own adjective probabilities to measure access to task-specific concepts before a response is generated. For example, *worried* signals greater clinical concern despite its negative sentiment. The score requires neither a reference answer nor an external judge.
 

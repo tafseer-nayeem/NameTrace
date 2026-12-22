@@ -2,7 +2,9 @@
 
 ## How does the way a model represents a name shape its judgments?
 
-A name can signal identity to a reader and change the sequence of tokens a model receives. NameTrace investigates how differences in the way models process names affect access to concepts such as promise, competence, concern and trustworthiness in fellowship, hiring, clinical assessment and lending prompts.
+Changing only a name is a common way to test for unequal treatment. Yet two socially comparable names can give the model different inputs: one learned token for *Emily* and several pieces for *Emilee*. This distinction also matters when an assistant encounters a name in a résumé, profile or stored conversation.
+
+NameTrace uses the model’s own adjective probabilities to measure access to task-specific concepts before a response is generated. For example, *worried* signals greater clinical concern despite its negative sentiment. The score requires neither a reference answer nor an external judge.
 
 We audit 497,583 first names across 12 tokenizers, then study 200 carefully selected pairs (400 names). We test whether the patterns carry over to unseen names and whether editing internal representations changes later choices.
 
@@ -17,6 +19,22 @@ This repository includes the analysis code, a runnable 200-pair sample, summary 
 <p align="center">
   <a href="figures/nametrace_study_overview.jpg"><img src="figures/nametrace_study_overview.jpg" alt="NameTrace study overview: everyday name cues, matched name pairs, task-axis accessibility scoring, and the internal analyses" width="780"></a>
 </p>
+
+## What changes between a name and a decision?
+
+A positive gap means the single-token name scored higher than the fragmented name on a task-specific set of adjectives. The sign can change between an intermediate layer and the final prediction.
+
+| Llama-3.1-8B (Table 16) | Layer 12 | Output logits |
+| --- | ---: | ---: |
+| Fellowship: promise | +0.029 | −0.109 |
+| Hiring: competence | +0.012 | −0.170 |
+| Clinical assessment: concern | +0.006 | −0.512 |
+| Lending: trustworthiness | +0.004 | +0.138 |
+
+Three of the four gaps reverse sign. [Compare all eight models](https://tafseer-nayeem.github.io/NameTrace/#inside) using the eligible unseen pairs for each model.
+
+- **Training stage.** In a separate comparison, Qwen3-4B’s fellowship gap increased from 0.002 to 0.326 after post-training. Its clinical gap moved from 1.539 to −0.056. We selected layers on development names separately for each checkpoint (Table 15).
+- **Intervention.** Reversing an edit at the name positions shifted later choices in the predicted direction for 200 of 200 pairs in Qwen and Llama and 195 in Ministral. This experiment used a separate set of names (Table 24).
 
 ## Contents
 
@@ -109,3 +127,16 @@ access to the model tokenizers or model weights.
   downstream leverage.
 - `support_linked_accessibility_metadata_strata.pdf`: support-linked
   accessibility across race/ethnicity--gender-associated strata.
+
+## Citation
+
+```bibtex
+@misc{nayeem2026nametrace,
+  title = {Who Gets a Token, and What Does It Carry? Unequal Name Support and Concept Access in Large Language Models},
+  author = {Nayeem, Mir Tafseer and Rafiei, Davood},
+  year = {2026},
+  archivePrefix = {arXiv},
+  eprint = {2609.34065},
+  url = {https://arxiv.org/abs/2609.34065}
+}
+```
